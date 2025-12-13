@@ -23,7 +23,7 @@
 # include <limits.h>
 # include <readline/readline.h>
 # include <readline/history.h>
-#include <signal.h>
+# include <signal.h>
 
 /* === libft === */
 # include "libft/libft.h"   /* wymagane: t_list, ft_* funkcje */
@@ -66,32 +66,34 @@ void    print_intro(void);
 char    *generate_prompt(void);
 char    *_ft_readline(void);
 
-/*SIGNAL*/
+/* === Signal handling === */
 extern volatile sig_atomic_t g_signal;
-void sigint_handler(int signo);
-void install_parent_signals(void);
+void    sigint_handler(int signo);
+void    install_parent_signals(void);
 
 /* === Builtins === */
 void    cmd_pwd(void);
 int     cmd_echo(char **argv);
 int     cmd_exit(void);
 
-/* === Utils: whitespace === */
+/* === Utils === */
 int     skipspace(const char *text, int i);
+int     ft_isspace(int c);
 
 /* === Tokens / Lexer === */
 t_token *token_new(t_token_type type, const char *value);
 void    token_free(void *tokptr);
-t_list  *tokenize(const char *line); /* lista t_token* */
-
-/* === Helpers to build argv from tokens (simple command only) === */
+t_list  *tokenize(const char *line);
 char  **tokens_to_argv_words(t_list *tokens);
 void    free_argv(char **argv);
 
-/* === External commands === */
-char *find_executable(const char *cmd);
-int   run_external(char **argv);
-int ft_isspace(int c);
+/* === Parser helpers === */
+int     is_valid_var(char *c);
+
+/* === Executor === */
+char    *find_executable(const char *cmd);
+int     run_external(char **argv);
+int     exec_simple_command(t_list *tokens);
 
 
 #endif

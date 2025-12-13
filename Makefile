@@ -32,9 +32,11 @@ SRC             := \
 	src/executor/process.c \
 	src/executor/redirections.c \
 	src/executor/signals.c \
+	src/executor/simple_command.c \
 	src/lexer/lexer.c \
 	src/lexer/lexer_utils.c \
 	src/lexer/tokenizer.c \
+	src/lexer/token_utils.c \
 	src/parser/ast_builder.c \
 	src/parser/expander.c \
 	src/parser/parser.c \
@@ -43,6 +45,7 @@ SRC             := \
 	src/utils/ft_error.c \
 	src/utils/ft_split_custom.c \
 	src/utils/ft_strjoin_free.c \
+	src/utils/prompt.c \
 	src/utils/utils.c
 
 OBJ_DIR         := build

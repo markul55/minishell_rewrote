@@ -12,29 +12,6 @@
 
 #include "include/minishell.h"
 
-t_token *token_new(t_token_type type, const char *value)
-{
-    t_token *t;
-
-    t = (t_token *)malloc(sizeof(t_token));
-    if (!t)
-        return (NULL);
-    t->type = type;
-    t->value = ft_strdup(value);
-    return (t);
-}
-
-void    token_free(void *tokptr)
-{
-    t_token *t;
-
-    t = (t_token *)tokptr;
-    if (!t)
-        return ;
-    free(t->value);
-    free(t);
-}
-
 static int  append_piece(char **buf, const char *piece)
 {
     char    *joined;
@@ -116,7 +93,7 @@ t_list  *tokenize(const char *line)
     t_list  *tokens;
     char    *word;
     int     i;
-    int     ni;
+    int     next;
 
     tokens = NULL;
     if (!line)
@@ -155,65 +132,16 @@ t_list  *tokenize(const char *line)
         else
         {
             word = NULL;
-            ni = read_word(line, i, &word);
-            if (ni < 0)
+            next = read_word(line, i, &word);
+            if (next < 0)
             {
                 ft_lstclear(&tokens, token_free);
                 return (NULL);
             }
             ft_lstadd_back(&tokens, ft_lstnew(token_new(T_WORD, word)));
             free(word);
-            i = ni;
-            continue ;
+            i = next;
         }
     }
     return (tokens);
-}
-
-char    **tokens_to_argv_words(t_list *tokens)
-{
-    size_t  count;
-    size_t  idx;
-    t_list  *cur;
-    char    **argv;
-    t_token *t;
-
-    count = 0;
-    cur = tokens;
-    while (cur)
-    {
-        t = (t_token *)cur->content;
-        if (t && t->type == T_WORD)
-            count++;
-        cur = cur->next;
-    }
-    argv = (char **)malloc(sizeof(char *) * (count + 1));
-    if (!argv)
-        return (NULL);
-    idx = 0;
-    cur = tokens;
-    while (cur)
-    {
-        t = (t_token *)cur->content;
-        if (t && t->type == T_WORD)
-            argv[idx++] = ft_strdup(t->value);
-        cur = cur->next;
-    }
-    argv[idx] = NULL;
-    return (argv);
-}
-
-void    free_argv(char **argv)
-{
-    size_t  i;
-
-    if (!argv)
-        return ;
-    i = 0;
-    while (argv[i])
-    {
-        free(argv[i]);
-        i++;
-    }
-    free(argv);
 }
